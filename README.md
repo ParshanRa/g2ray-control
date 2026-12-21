@@ -114,3 +114,11 @@ Or pass environment variables: `G2RAY_KEYSTORE_PATH`, `G2RAY_STORE_PASSWORD`, `G
 - Built with [XTLS/Xray-core](https://github.com/XTLS/Xray-core), [2dust/AndroidLibXrayLite](https://github.com/2dust/AndroidLibXrayLite), and [Wintun](https://www.wintun.net/).
 
 <sub>ایده اولیه راه‌اندازی Xray روی GitHub Codespaces برگرفته از پروژه [amircloner/g2ray](https://github.com/amircloner/g2ray) است.</sub>
+
+---
+
+## Disclaimer / سلب مسئولیت
+
+This software is provided strictly for **educational, research, and personal self-hosted networking purposes**. Users are solely responsible for ensuring that their use of this tool complies with the laws and regulations of their country or jurisdiction, as well as the Terms of Service of any third-party cloud provider (including GitHub). The authors and contributors do **not** encourage or endorse unlawful use, accept **no liability** for any misuse, damages, account suspensions, or legal consequences arising from its use, and provide this software **"AS IS"** without warranty of any kind.
+
+<sub>این نرم‌افزار صرفاً برای **اهداف آموزشی، پژوهشی و مدیریت شخصی شبکه‌های خودمیزبان (Self-Hosted)** ارائه شده است. مسئولیت رعایت قوانین و مقررات کشور محل سکونت و همچنین شرایط استفاده (Terms of Service) سرویس‌دهندگان شخص ثالث (از جمله گیت‌هاب) تماماً بر عهده‌ی کاربر است. توسعه‌دهندگان و مشارکت‌کنندگان هیچ‌گونه استفاده غیرقانونی را تشویق یا تأیید نمی‌کنند، هیچ مسئولیتی در قبال سوءاستفاده، خسارات، مسدود شدن حساب‌های کاربری یا پیامدهای قانونی نمی‌پذیرند و این پروژه بدون هیچ‌گونه ضمانتی و «همان‌گونه که هست» (AS IS) منتشر شده است.</sub>

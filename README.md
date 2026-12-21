@@ -105,3 +105,12 @@ Or pass environment variables: `G2RAY_KEYSTORE_PATH`, `G2RAY_STORE_PASSWORD`, `G
 - هیچ توکن گیت‌هاب، رمز عبور، کلید امضا یا فایل باینری حجیم در سورس قرار ندارد.
 - پیش از بیلد، اسکریپت `scripts/fetch-deps.ps1` (ویندوز) یا `scripts/fetch-deps.sh` (لینوکس/مک) را اجرا کنید تا `libv2ray.aar`، `xray.exe.gz` و `wintun.dll.gz` دانلود شوند.
 - پس از push کردن روی گیت‌هاب، فایل `.github/workflows/build.yml` به‌صورت خودکار هر دو نسخه **Windows Portable `.exe`** و **Android `.apk`** را می‌سازد.
+
+---
+
+## Credits
+
+- Based on the original Codespaces Xray proxy concept from [amircloner/g2ray](https://github.com/amircloner/g2ray).
+- Built with [XTLS/Xray-core](https://github.com/XTLS/Xray-core), [2dust/AndroidLibXrayLite](https://github.com/2dust/AndroidLibXrayLite), and [Wintun](https://www.wintun.net/).
+
+<sub>ایده اولیه راه‌اندازی Xray روی GitHub Codespaces برگرفته از پروژه [amircloner/g2ray](https://github.com/amircloner/g2ray) است.</sub>

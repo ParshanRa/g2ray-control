@@ -1,0 +1,67 @@
+name: Build G2Ray Control
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26'
+
+      - name: Fetch embedded binaries
+        shell: pwsh
+        run: ./scripts/fetch-deps.ps1
+
+      - name: Vet & test Windows app
+        working-directory: windows
+        run: |
+          go vet ./...
+          go test -v -run 'TestBuildXrayConfig|TestGitHubClientIgnoresEnvProxy' ./...
+
+      - name: Build portable Windows EXE
+        working-directory: windows
+        run: go build -trimpath -ldflags="-H windowsgui -s -w" -o G2Ray-Control-Windows-Portable.exe .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: G2Ray-Control-Windows-Portable
+          path: windows/G2Ray-Control-Windows-Portable.exe
+
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      - name: Fetch libv2ray.aar
+        run: |
+          mkdir -p android/app/libs
+          curl -fL "https://github.com/2dust/AndroidLibXrayLite/releases/download/v26.12.2/libv2ray.aar" -o android/app/libs/libv2ray.aar
+
+      - name: Build Android APK
+        working-directory: android
+        run: gradle assembleRelease --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: G2Ray-Control-Android-APK
+          path: android/app/build/outputs/apk/release/app-release.apk

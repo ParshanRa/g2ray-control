@@ -1,0 +1,27 @@
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+android/local.properties
+android/keystore.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Windows / Go
+*.exe
+*.dll
+*.old.exe
+windows/release/
+
+# Fetched binary dependencies (run scripts/fetch-deps.*)
+android/app/libs/*.aar
+windows/embedded/*.gz
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

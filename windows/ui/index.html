@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G2Ray Control</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="state-disconnected">
+  <canvas id="starfield"></canvas>
+
+  <div class="app-shell">
+    <!-- HOME VIEW -->
+    <main id="homeView" class="view active">
+      <header class="topbar">
+        <div class="brand">
+          <svg class="star-logo" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+            <path d="M16 1 C17.5 11.5 20.5 14.5 31 16 C20.5 17.5 17.5 20.5 16 31 C14.5 20.5 11.5 17.5 1 16 C11.5 14.5 14.5 11.5 16 1 Z" />
+          </svg>
+          <span>G2Ray Windows</span>
+          <span id="adminBadge" class="admin-badge hidden">Admin</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="btnSettings" class="icon-circle" title="تنظیمات" aria-label="تنظیمات">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+          <button id="btnQuit" class="icon-circle danger-hover" title="خروج کامل و بازگردانی پروکسی" aria-label="خروج">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+              <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+              <line x1="12" y1="2" x2="12" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Onboarding when no account -->
+      <section id="onboardingCard" class="glass-card onboarding hidden">
+        <svg class="star-logo large" viewBox="0 0 32 32" fill="currentColor">
+          <path d="M16 1 C17.5 11.5 20.5 14.5 31 16 C20.5 17.5 17.5 20.5 16 31 C14.5 20.5 11.5 17.5 1 16 C11.5 14.5 14.5 11.5 16 1 Z" />
+        </svg>
+        <h2>خوش آمدید</h2>
+        <p>برای آغاز، حساب کاربری گیت‌هاب خود را اضافه نمایید. برنامه به‌صورت خودکار سرور خصوصی شما را ایجاد کرده و اتصال امن Xray را برقرار می‌سازد.</p>
+        <button id="btnOnboardingAdd" class="btn-primary full">افزودن حساب کاربری گیت‌هاب</button>
+      </section>
+
+      <!-- Main connected/ready experience -->
+      <div id="mainContent" class="home-content">
+        <div class="orb-stage">
+          <div class="orbit-ring ring-1"></div>
+          <div class="orbit-ring ring-2"></div>
+          <div class="orbit-ring ring-3"></div>
+          <div class="orb-halo"></div>
+          <button id="powerOrb" class="pearl-orb" aria-label="اتصال یا قطع">
+            <span class="orb-specular"></span>
+            <svg class="power-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+              <line x1="12" y1="2.5" x2="12" y2="11.5"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="status-block">
+          <div id="statusTitle" class="status-title"></div>
+          <div id="statusSubtitle" class="status-subtitle"></div>
+        </div>
+
+        <div class="ip-block">
+          <div id="ipLabel" class="ip-label">آی‌پی شما</div>
+          <div class="ip-row">
+            <span id="ipValue" class="ip-value ltr">در حال شناسایی...</span>
+            <button id="btnRefreshIp" class="icon-mini" title="بروزرسانی آی‌پی">↻</button>
+          </div>
+          <div id="connectedMeta" class="connected-meta hidden">
+            <button id="btnPing" class="link-btn">لمس برای تست پینگ</button>
+            <div id="speedText" class="speed-text ltr">↓ 0 B/s  •  ↑ 0 B/s</div>
+          </div>
+          <div id="gracePill" class="grace-pill hidden">
+            <span id="graceCountdown">توقف خودکار سرور تا 05:00 دیگر</span>
+            <button id="btnStopNow" class="grace-stop-btn">توقف فوری</button>
+          </div>
+        </div>
+
+        <!-- 60-hour Remaining Quota Bar -->
+        <section class="glass-card quota-card">
+          <div class="quota-top">
+            <button id="btnQuickAccount" class="account-chip">
+              <span id="quotaAccountName">@account</span>
+              <span class="chip-arrow">▾</span>
+            </button>
+            <button id="btnQuickCalibrate" class="quota-remaining-btn">
+              <span id="quotaRemainingText">۶۰.۰ از ۶۰ ساعت باقی</span>
+            </button>
+          </div>
+          <div class="quota-track">
+            <div id="quotaFill" class="quota-fill" style="width: 100%"></div>
+          </div>
+          <div class="quota-foot">
+            <span id="quotaSourceText">منبع: تخمین محلی</span>
+            <span id="quotaCoreText" class="ltr">0.0 / 120 core-hrs</span>
+          </div>
+        </section>
+
+        <!-- Frosted Glass Dock -->
+        <section class="glass-card dock-card">
+          <button id="dockServer" class="dock-row">
+            <span class="dock-label">سرور</span>
+            <span class="dock-mid">
+              <strong id="dockServerVal">ایجاد خودکار سرور خصوصی</strong>
+              <small id="dockServerSub">لمس کنید</small>
+            </span>
+            <span class="dock-chevron">⌄</span>
+          </button>
+          <div class="divider"></div>
+          <button id="dockRoute" class="dock-row">
+            <span class="dock-label">مسیر</span>
+            <span class="dock-mid">
+              <strong id="dockRouteVal">اتصال مستقیم</strong>
+              <small id="dockRouteSub">خروج مستقیم از گیت‌هاب</small>
+            </span>
+            <span class="dock-chevron">⌄</span>
+          </button>
+          <div class="divider"></div>
+          <button id="dockBalancer" class="dock-row">
+            <span class="dock-label">بالانسر</span>
+            <span class="dock-mid">
+              <strong id="dockBalancerVal">تک‌سرور</strong>
+              <small id="dockBalancerSub">مدیریت و ترکیب چند حساب گیت‌هاب</small>
+            </span>
+            <span class="dock-chevron">⌄</span>
+          </button>
+          <div class="divider"></div>
+          <button id="dockMode" class="dock-row">
+            <span class="dock-label">حالت</span>
+            <span class="dock-mid">
+              <strong id="dockModeVal">پروکسی سیستم</strong>
+              <small id="dockModeSub">لمس برای تغییر به TUN Mode (کل سیستم)</small>
+            </span>
+            <span class="dock-chevron">⇄</span>
+          </button>
+        </section>
+      </div>
+    </main>
+
+    <!-- SETTINGS VIEW -->
+    <main id="settingsView" class="view">
+      <header class="topbar">
+        <button id="btnBackHome" class="icon-circle" title="بازگشت">→</button>
+        <h1 class="view-title">تنظیمات و راهنمای اتصال</h1>
+        <span style="width:38px"></span>
+      </header>
+
+      <div class="settings-scroll">
+        <!-- 1. Account -->
+        <section class="glass-card section-card">
+          <h3>حساب کاربری گیت‌هاب</h3>
+          <div class="row-between">
+            <div>
+              <div id="setAccountTitle" class="item-title">حسابی ثبت نشده است</div>
+              <div id="setAccountSub" class="item-sub">برای شروع یک حساب اضافه کنید</div>
+            </div>
+            <button id="btnOpenAccounts" class="btn-outline small">تغییر / افزودن</button>
+          </div>
+          <div class="divider my-10"></div>
+          <div class="row-between clickable" id="rowCalibrate">
+            <span>تنظیم دستی میزان مصرف ماهانه</span>
+            <strong id="setUsageVal" class="accent-text ltr">0.0 core-hrs</strong>
+          </div>
+        </section>
+
+        <!-- 2. Connection Mode (TUN / System Proxy) & LAN Sharing -->
+        <section class="glass-card section-card">
+          <h3>حالت اتصال (TUN / پروکسی) و شبکه محلی</h3>
+          <label class="switch-row">
+            <div>
+              <div class="item-title">حالت TUN Mode (تونل کل سیستم و بازی‌ها)</div>
+              <div class="item-sub">تمام ترافیک ویندوز (برنامه‌ها، ترمینال، مرورگرها و UDP) از طریق درایور Wintun وارد تونل می‌شود. نیاز به اجرای برنامه با دسترسی مدیر (Administrator) دارد.</div>
+            </div>
+            <input type="checkbox" id="chkTunMode" class="toggle" />
+          </label>
+          <button id="btnRelaunchAdmin" class="btn-primary full mt-8 hidden">اجرا با دسترسی مدیر (برای TUN Mode)</button>
+          <div class="divider my-10"></div>
+          <label class="switch-row">
+            <div>
+              <div class="item-title">فعال‌سازی خودکار پروکسی سیستم ویندوز</div>
+              <div class="item-sub">در حالت پروکسی سیستم، مرورگرها و برنامه‌ها به‌صورت خودکار روی درگاه محلی تنظیم می‌شوند و هنگام قطع یا خروج بازیابی می‌گردند.</div>
+            </div>
+            <input type="checkbox" id="chkSysProxy" class="toggle" />
+          </label>
+          <div class="divider my-10"></div>
+          <label class="switch-row">
+            <div>
+              <div class="item-title">اشتراک‌گذاری در شبکه محلی (LAN / وای‌فای)</div>
+              <div class="item-sub">اجازه می‌دهد گوشی‌ها و سایر دستگاه‌های هم‌شبکه از پروکسی این رایانه استفاده کنند.</div>
+            </div>
+            <input type="checkbox" id="chkAllowLan" class="toggle" />
+          </label>
+          <div class="proxy-grid">
+            <button class="proxy-chip" id="copyLocalSocks">
+              <small>SOCKS5 محلی</small>
+              <span class="ltr">127.0.0.1:10808</span>
+            </button>
+            <button class="proxy-chip" id="copyLocalHttp">
+              <small>HTTP محلی</small>
+              <span class="ltr">127.0.0.1:10809</span>
+            </button>
+          </div>
+          <div id="lanBox" class="lan-box">
+            <div class="row-between">
+              <small class="gold-text">نشانی اشتراک‌گذاری LAN:</small>
+              <button id="btnRefreshLan" class="icon-mini" title="بروزرسانی">↻</button>
+            </div>
+            <div id="lanChips" class="proxy-grid"></div>
+            <button id="btnAllowFirewall" class="btn-outline full mt-8 small">باز کردن پورت‌های LAN در فایروال ویندوز</button>
+            <small class="hint">توجه: تغییر اشتراک‌گذاری LAN پس از قطع و اتصال مجدد اعمال می‌شود.</small>
+          </div>
+        </section>
+
+        <!-- 3. Balancer & Automation -->
+        <section class="glass-card section-card">
+          <h3>بالانسر چند اکانت و مدیریت سرور</h3>
+          <div class="row-between clickable" id="rowOpenBalancer">
+            <div>
+              <div class="item-title">حالت بالانسر چند اکانت</div>
+              <div id="setBalancerSub" class="item-sub">تک‌سرور (عادی)</div>
+            </div>
+            <strong class="accent-text">پیکربندی</strong>
+          </div>
+          <div class="divider my-10"></div>
+          <label class="switch-row">
+            <div>
+              <div class="item-title">توقف خودکار سرور پس از قطع اتصال</div>
+              <div class="item-sub">پس از قطع، به مدت انتخاب‌شده صبر می‌کند و در صورت عدم اتصال مجدد، سرور را خاموش می‌نماید.</div>
+            </div>
+            <input type="checkbox" id="chkAutoStop" class="toggle" />
+          </label>
+          <div id="graceChoices" class="chip-row">
+            <button class="chip" data-grace="5">۵ دقیقه</button>
+            <button class="chip" data-grace="15">۱۵ دقیقه</button>
+            <button class="chip" data-grace="30">۳۰ دقیقه</button>
+            <button class="chip" data-grace="60">۶۰ دقیقه</button>
+          </div>
+          <div class="divider my-10"></div>
+          <div class="item-title">حالت انتقال XHTTP (سرعت آپلود)</div>
+          <div class="item-sub mb-6">حالت خودکار از packet-up بهینه‌شده برای بیشترین سازگاری روی تمام شبکه‌ها استفاده می‌کند.</div>
+          <div id="xhttpChoices" class="chip-row">
+            <button class="chip" data-xhttp="auto">خودکار (سازگار)</button>
+            <button class="chip" data-xhttp="packet-up">Packet-Up</button>
+            <button class="chip" data-xhttp="stream-up">Stream-Up (آزمایشی)</button>
+            <button class="chip" data-xhttp="stream-one">Stream-One (آزمایشی)</button>
+          </div>
+          <button id="btnSettingsProvision" class="btn-primary full mt-12">ایجاد خودکار سرور خصوصی جدید</button>
+        </section>
+
+        <!-- 4. Relays -->
+        <section class="glass-card section-card">
+          <h3>سرور واسط (Relay)</h3>
+          <div class="item-sub mb-8">در صورت محدودیت دسترسی مستقیم به دامنه‌ی app.github.dev، ترافیک را از طریق یک سرور واسط VLESS عبور دهید. نشانی IP نهایی همچنان متعلق به گیت‌هاب خواهد بود.</div>
+          <div class="btn-row-3">
+            <button id="btnSetImportFile" class="btn-outline small">افزودن فایل</button>
+            <button id="btnSetImportSub" class="btn-outline small">لینک اشتراک</button>
+            <button id="btnSetAddLink" class="btn-outline small">ثبت لینک</button>
+          </div>
+          <button id="btnManageRelays" class="btn-outline full mt-8">مدیریت سرورهای واسط</button>
+        </section>
+
+        <!-- 5. Connection Guide -->
+        <section class="glass-card section-card">
+          <h3>راهنمای اتصال</h3>
+          <div class="guide-step">
+            <span class="step-num">۱</span>
+            <div>
+              <strong>اتصال سریع حساب گیت‌هاب</strong>
+              <p>در پنجره افزودن حساب، دکمه «دریافت مجوز از گیت‌هاب» را بزنید تا مجوزهای codespace، repo و user به‌صورت آماده انتخاب شوند. سپس توکن را کپی و ثبت نمایید.</p>
+            </div>
+          </div>
+          <div class="guide-step">
+            <span class="step-num">۲</span>
+            <div>
+              <strong>ایجاد خودکار سرور خصوصی</strong>
+              <p>از بخش انتخاب سرور یا تنظیمات، گزینه «ساخت خودکار» را بزنید تا مخزن خصوصی و Codespace با شناسه یکتا ایجاد گردد.</p>
+            </div>
+          </div>
+          <div class="guide-step">
+            <span class="step-num">۳</span>
+            <div>
+              <strong>پروکسی ویندوز و اشتراک‌گذاری LAN</strong>
+              <p>با اتصال، پروکسی سیستم ویندوز خودکار فعال می‌شود. برای استفاده روی سایر دستگاه‌های شبکه، از نشانی LAN نمایش‌داده‌شده در تنظیمات استفاده نمایید.</p>
+            </div>
+          </div>
+          <div class="guide-step">
+            <span class="step-num">۴</span>
+            <div>
+              <strong>توقف زمان‌بندی‌شده سرور</strong>
+              <p>هنگام قطع اتصال، سرور بلافاصله خاموش نمی‌شود بلکه بر اساس زمان مکث انتخاب‌شده (پیش‌فرض ۵ دقیقه) منتظر می‌ماند تا اتصال مجدد بدون تأخیر انجام شود.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Hidden file input for VLESS relay import -->
+  <input type="file" id="relayFileInput" accept=".txt,.conf,.json,*/*" class="hidden" />
+
+  <!-- Modal Host -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div id="modalCard" class="modal-card"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
